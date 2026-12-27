@@ -324,8 +324,8 @@ let token='',until=0,waiting=null;try{({token='',until=0}=JSON.parse(sessionStor
 function getToken(){if(token&&Date.now()<until)return Promise.resolve(token);if(waiting)return waiting;
  const id=localStorage.nitGid;if(!id)return Promise.reject(Error('Сначала подключи Google Диск'));
  if(!window.google?.accounts)return Promise.reject(Error('Нет связи с Google. Проверь интернет и нажми ещё раз'));
- return waiting=new Promise((ok,no)=>{const fail=()=>{waiting=null;no(Error('Нажми ▶, чтобы снова войти в Google'))};
-  google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.readonly',error_callback:fail,callback:r=>{if(!r.access_token)return fail();waiting=null;token=r.access_token;until=Date.now()+(r.expires_in-60)*1000;try{sessionStorage.nitToken=JSON.stringify({token,until})}catch{}ok(token)}}).requestAccessToken({prompt:''})})}
+ return waiting=new Promise((ok,no)=>{const fail=e=>{waiting=null;const c=e?.type||e?.error||'unknown';no(Error(({popup_failed_to_open:'Браузер не открыл окно Google. Разреши всплывающие окна',popup_closed:'Окно Google закрылось до окончания входа',access_denied:'Google не дал доступ. Проверь тестовых пользователей'}[c]||'Не удалось войти в Google')+' ('+c+')'))};
+  google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.readonly',error_callback:fail,callback:r=>{if(!r.access_token)return fail(r);waiting=null;token=r.access_token;until=Date.now()+(r.expires_in-60)*1000;try{sessionStorage.nitToken=JSON.stringify({token,until})}catch{}ok(token)}}).requestAccessToken({prompt:''})})}
 async function api(path){const key=await getToken(),r=await fetch('https://www.googleapis.com/drive/v3/files'+path,{headers:{Authorization:'Bearer '+key}});
  if(r.status==401){token='';throw Error('Вход устарел, нажми ▶ ещё раз')}if(!r.ok)throw Error('Google Диск ответил ошибкой '+r.status);return r}
 const loading=new Map;
@@ -344,7 +344,7 @@ async function connect(){if(!localStorage.nitGid){const id=(prompt('Вставь
    const r=await(await api('?'+q)).json();files.push(...r.files);page=r.nextPageToken}while(page);
   if(!files.length)return toast('На Диске не нашлось музыки');
   await store('readwrite',s=>s.put(files,'drive'));await useDrive(files);toast('Треков на Диске: '+files.length)}
- catch(e){if(!token&&confirm('Не получилось войти. Ввести Client ID заново?'))delete localStorage.nitGid;else toast(e.message)}}
+ catch(e){if(!token&&confirm(e.message+'. Ввести Client ID заново?'))delete localStorage.nitGid;else toast(e.message)}}
 $$('.gd').forEach(b=>b.onclick=e=>{e.stopPropagation();connect()});
 store('readonly',s=>s.get('drive')).then(f=>{if(f&&!tracks.length)useDrive(f)});
 </script></body></html>
