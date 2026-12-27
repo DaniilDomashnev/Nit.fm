@@ -120,6 +120,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;heigh
 #toast{position:fixed;left:50%;bottom:190px;z-index:20;padding:12px 20px;border-radius:30px;background:var(--ink);color:var(--paper);box-shadow:var(--far);white-space:nowrap;opacity:0;pointer-events:none;translate:-50% 12px;transition:.3s var(--spring)}#toast.on{opacity:1;translate:-50% 0}
 .enter>:not(.top){animation:in .45s var(--spring) backwards}#sheet[open]{animation:in .35s var(--spring)}@keyframes in{from{opacity:0;transform:translateY(22px) scale(.97)}}
 
+ .extras{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.extras button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;min-width:0}
+.extras svg{width:50px;height:50px;padding:14px;border-radius:50%;background:#8883;box-shadow:0 4px 0 #0005}#side .extras{gap:2px}#side .extras svg{width:44px;height:44px;padding:12px}#side .extras span{display:none}
+#sheet .dev{display:flex;align-items:center;gap:14px;margin:8px 0;padding:14px;border-radius:30px;background:var(--fill)}#sheet .dev i{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:58% 42% 52% 48%/48% 56% 44% 52%;background:var(--ink);color:var(--paper);font-size:26px}
+#sheet .dev.on{background:var(--ink);color:var(--paper);box-shadow:var(--deep)}#sheet .dev.on i{background:var(--paper);color:var(--ink)}
+#sheet .q{display:flex;align-items:center;gap:6px}#sheet .q button{padding:10px 14px;border-radius:20px;text-align:left}#sheet .q button:first-child{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sheet p.note{margin:10px 12px;color:var(--mut)}
 @media(min-width:761px){.top{top:16px;margin-top:16px;border-radius:40px 40px 0 0}.top::before{display:none}}
 @media(max-width:1099px){#side{display:none}main{margin-right:0}}
 @media(max-width:760px){
@@ -136,7 +142,7 @@ nav button.on{color:#fff}nav button.on svg{translate:0 -20px;background:#fff;col
 </style></head><body>
 
 <nav><b>Nit.fm</b><button data-tab="4"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Коллекция</button><button data-tab="0"><svg viewBox="0 0 24 24"><path d="M9 4v10.500A3.500 3.500 0 1 0 11 18V8h8V4z"/></svg>Треки</button><button data-tab="1"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-9 16-9 16 0z"/></svg>Артисты</button><button data-tab="2"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Альбомы</button><button data-tab="5"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zM3 10h13v2H3zM3 15h8v2H3zM18 10v6.2a3 3 0 1 0 2 2.8v-7h2v-2z"/></svg>Плейлисты</button></nav>
-<aside id="side" hidden><div class="deck"><i class="vinyl"></i><i class="cover"></i></div><h2 class="title"></h2><p class="artist mut"></p><div class="sheet2"><h3>Дальше</h3><div id="next"></div></div></aside>
+<aside id="side" hidden><div class="deck"><i class="vinyl"></i><i class="cover"></i></div><h2 class="title"></h2><p class="artist mut"></p><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Эквалайзер</span></button></div><div class="sheet2"><h3>Дальше</h3><div id="next"></div></div></aside>
 <main><div class="top"><div><button id="back" aria-label="Назад" hidden>‹</button><h1 id="head"></h1><button id="all" class="pri" hidden>▶︎ Играть</button><button id="theme2" aria-label="Сменить тему"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></svg></button><button id="add">Папка</button></div><input type="search" id="q" placeholder="Поиск"></div>
 <div id="empty"><div class="hero"><div class="words"><h2>Что послушаем сегодня?</h2><small>Здесь будет только твоя музыка.</small></div><svg class="art girl" viewBox="0 0 320 300" aria-hidden="true">
 <path class="soft" d="M62 72C104 14 214 6 266 68S300 214 240 256 82 282 40 214 24 126 62 72Z"/>
@@ -171,7 +177,7 @@ nav button.on{color:#fff}nav button.on svg{translate:0 -20px;background:#fff;col
 <path class="shine" d="M91 130v26M229 130v26"/>
 <path class="orbit front" d="M300 118c12 40-58 88-140 102S48 228 27 196"/>
 <g class="ink float"><path d="M44 58l5 14 14 5-14 5-5 14-5-14-14-5 14-5zM282 196l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="272" cy="52" r="11"/><circle cx="34" cy="142" r="6"/><path d="M252 18v30a10 9 0 1 0 6 8V32l14 4v-10z"/></g>
-</svg></button><h3>Исполнители</h3><div id="arts"></div><button class="liked" id="liked"><i>♥</i><span>Мне нравится<small id="count"></small></span></button><button class="gd">Обновить с Google Диска</button><h3 id="sub"></h3></div>
+</svg></button><h3>Исполнители</h3><div id="arts"></div><button class="liked" id="liked"><i>♥</i><span>Мне нравится<small id="count"></small></span></button><button class="gd">Обновить с Google Диска</button><button class="gd keep" data-act="offline"></button><h3 id="sub"></h3></div>
 <button id="plnew" hidden>＋ Новый плейлист</button><button id="pldel" hidden>Удалить плейлист</button><div id="none" hidden><svg class="art drop" viewBox="0 0 200 180" aria-hidden="true">
 <path class="ink" d="M100 14c22 34 58 56 58 96 0 34-26 58-58 58s-58-24-58-58c0-40 36-62 58-96z"/>
 <path class="shine" d="M62 112c0-16 8-28 16-38"/>
@@ -183,7 +189,7 @@ nav button.on{color:#fff}nav button.on svg{translate:0 -20px;background:#fff;col
 <input type="file" id="files" webkitdirectory multiple hidden>
 <div id="bar" hidden><button id="now"><i class="cover"></i><span class="t"><b class="title"></b><small class="artist"></small></span></button><button data-act="fav" id="mfav" aria-label="В любимое"></button><button id="mini" data-act="play" aria-label="Играть или пауза"></button>
 <div class="mid" id="controls"></div><input type="range" id="vol" min="0" max="1" step="0.02" value="1" aria-label="Громкость"></div>
-<div id="big"><button id="close">Свернуть</button><div class="deck"><i class="vinyl"></i><i class="cover"></i></div><div class="panel"><div><h2 class="title"></h2><p class="artist"></p></div><div class="ctlbox"></div></div></div>
+<div id="big"><button id="close">Свернуть</button><div class="deck"><i class="vinyl"></i><i class="cover"></i></div><div class="panel"><div><h2 class="title"></h2><p class="artist"></p></div><div class="ctlbox"></div><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Эквалайзер</span></button></div></div></div>
 <audio id="audio"></audio><dialog id="sheet"></dialog><div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),au=$('#audio');let H=76;
@@ -329,7 +335,7 @@ function getToken(){if(token&&Date.now()<until)return Promise.resolve(token);if(
 async function api(path){const key=await getToken(),r=await fetch('https://www.googleapis.com/drive/v3/files'+path,{headers:{Authorization:'Bearer '+key}});
  if(r.status==401){token='';throw Error('Вход устарел, нажми ▶ ещё раз')}if(!r.ok)throw Error('Google Диск ответил ошибкой '+r.status);return r}
 const loading=new Map;
-function download(t){if(!loading.has(t.id))loading.set(t.id,api('/'+t.drive+'?alt=media').then(r=>r.blob()).then(b=>{ready.set(t.id,b);if(ready.size>3)ready.delete(ready.keys().next().value);return b}).finally(()=>loading.delete(t.id)));return loading.get(t.id)}
+function download(t){if(!loading.has(t.id))loading.set(t.id,fetchTrack(t).then(b=>{ready.set(t.id,b);if(ready.size>3)ready.delete(ready.keys().next().value);return b}).finally(()=>loading.delete(t.id)));return loading.get(t.id)}
 function prefetch(){const n=!shuffle&&queue[queue.indexOf(cur)+1];if(n&&n.drive&&!ready.has(n.id)&&token&&Date.now()<until)download(n).catch(()=>{})}
 const store=(mode,fn)=>dbReady.then(()=>db&&new Promise(done=>{const r=fn(db.transaction('tags',mode).objectStore('tags'));r.onsuccess=()=>done(r.result);r.onerror=()=>done()}));
 let saving=Promise.resolve();
@@ -350,6 +356,69 @@ async function connect(){if(!localStorage.nitGid){const id=(prompt('Вставь
   if(!files.length)return toast('В папке NitFM нет музыки');
   await store('readwrite',s=>s.put(files,'drive'));await useDrive(files);toast('Треков на Диске: '+files.length)}
  catch(e){if(!token&&confirm(e.message+'. Ввести Client ID заново?'))delete localStorage.nitGid;else toast(e.message)}}
-$$('.gd').forEach(b=>b.onclick=e=>{e.stopPropagation();connect()});
+$$('.gd:not(.keep)').forEach(b=>b.onclick=e=>{e.stopPropagation();connect()});
 store('readonly',s=>s.get('drive')).then(f=>{if(f&&!tracks.length)useDrive(f)});
+
+/* ── офлайн ── */
+const LIMIT=500,urlOf=t=>'https://nit.invalid/'+t.drive,saved_=new Set,keepOn=()=>localStorage.nitKeep!='0';
+const box=()=>window.caches?caches.open('nit-tracks'):Promise.reject();
+async function fetchTrack(t){if(saved_.has(urlOf(t))){const hit=await(await box()).match(urlOf(t));if(hit)return hit.blob()}
+ const blob=await(await api('/'+t.drive+'?alt=media')).blob();
+ if(keepOn())box().then(async c=>{await c.put(urlOf(t),new Response(blob));saved_.add(urlOf(t));const k=await c.keys();for(const old of k.slice(0,Math.max(0,k.length-LIMIT))){await c.delete(old);saved_.delete(old.url)}label()}).catch(()=>toast('Не хватило места, чтобы сохранить трек'));
+ return blob}
+function label(){const b=$('.keep');b.hidden=!tracks.some(t=>t.drive);b.textContent=keepOn()?`Офлайн включён, сохранено: ${saved_.size}`:'Офлайн выключен'}
+box().then(c=>c.keys()).then(k=>{k.forEach(r=>saved_.add(r.url));label()}).catch(()=>{});
+
+/* ── окна ── */
+function panel(title,html,onpick){sheet.innerHTML=`<h3>${title}</h3>${html}<button data-x>Закрыть</button>`;
+ sheet.onclick=e=>{const b=e.target.closest('button');if(e.target===sheet||b&&'x'in b.dataset)return sheet.close();if(b){e.stopPropagation();onpick(b.dataset)}};if(!sheet.open)sheet.showModal()}
+const svg=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`,
+ HP='M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z',
+ SP='M6 2h12v20H6zm6 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z';
+const dev=(icon,name,note,attr='',on=false)=>`<button class="dev ${on?'on':''}" ${attr} style="width:100%;text-align:left"><i>${svg(icon)}</i><span><b>${esc(name)}</b><br><small style="color:inherit;opacity:.65">${esc(note)}</small></span></button>`;
+let sink='';
+async function devices(ask){const can=au.setSinkId&&navigator.mediaDevices?.enumerateDevices;
+ let outs=can?(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind=='audiooutput'&&d.label):[];
+ if(ask&&can&&!outs.length){try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(x=>x.stop());return devices()}catch{toast('Без разрешения названия устройств не видны')}}
+ let h=outs.map(d=>dev(/head|науш|buds|airpods/i.test(d.label)?HP:SP,d.label,d.deviceId==(sink||'default')?'Играет здесь':'Нажми, чтобы переключить',`data-sink="${esc(d.deviceId)}"`,d.deviceId==(sink||'default'))).join('');
+ if(!outs.length){h=dev(HP,'Это устройство','Звук идёт туда, куда его направил телефон или компьютер','',true);
+  if(au.webkitShowPlaybackTargetPicker)h+=dev(SP,'AirPlay','Колонки и телевизоры Apple','data-air="1"');
+  if(can)h+=dev(SP,'Показать колонки и наушники','Браузер попросит доступ к микрофону, запись не ведётся','data-ask="1"');
+  else h+='<p class="note">Этот браузер не даёт сайтам выбирать колонку. Подключи наушники или колонку по Bluetooth, либо переключи выход в шторке телефона: музыка перейдёт туда.</p>'}
+ panel('Где играть',h,async d=>{if(d.ask)return devices(true);if(d.air)return au.webkitShowPlaybackTargetPicker();
+  if(d.sink!==undefined){try{const id=d.sink=='default'?'':d.sink;await au.setSinkId(id);if(ac?.setSinkId)await ac.setSinkId(id);sink=d.sink;devices()}catch{toast('Не получилось переключить')}}})}
+
+/* ── таймер сна ── */
+let sleep=0,until_=0,atEnd=false;
+function timer(){const left=atEnd?'Выключусь после этого трека':sleep?'Выключусь через '+Math.ceil((until_-Date.now())/6e4)+' мин':'';
+ panel('Таймер сна',`<p class="note">${left}</p>`+[15,30,45,60].map(m=>`<button data-min="${m}">${m} минут</button>`).join('')+'<button data-min="end">До конца трека</button><button data-min="0">Выключить таймер</button>',d=>{
+  clearTimeout(sleep);sleep=0;atEnd=d.min=='end';if(+d.min){until_=Date.now()+d.min*6e4;sleep=setTimeout(()=>{sleep=0;au.pause()},d.min*6e4)}sheet.close();toast(d.min=='0'?'Таймер выключен':'Таймер включён')})}
+const ended=au.onended;au.onended=()=>{if(atEnd){atEnd=false;stat(cur).p++;saveStats();return}ended()};
+
+/* ── очередь ── */
+function showQueue(){const i=queue.indexOf(cur),rest=queue.slice(i+1,i+31);
+ panel('Дальше в очереди',rest.map((t,j)=>`<div class="q"><button data-go="${i+1+j}">${esc(t.title)} <small>${esc(t.artist)}</small></button><button data-del="${i+1+j}" aria-label="Убрать">✕</button></div>`).join('')||'<p class="note">Дальше пусто.</p>',d=>{
+  if(d.go){start(queue[d.go]);showQueue()}if(d.del){queue.splice(+d.del,1);upNext();showQueue()}})}
+
+/* ── эквалайзер ── */
+let ac,bands,preset='Выключен';
+const PRESETS={'Выключен':[0,0,0],'Больше баса':[8,0,0],'Голос':[-3,5,1],'Ярче':[0,0,6],'Мягко':[2,-1,-5]};
+function eq(){panel('Эквалайзер',Object.keys(PRESETS).map(n=>dev('M5 3h2v18H5zm6 4h2v14h-2zm6-2h2v16h-2z',n,n==preset?'Выбрано':'',`data-eq="${n}"`,n==preset)).join('')+'<p class="note">С эквалайзером на iPhone музыка может замолкать при выключенном экране.</p>',d=>{
+  preset=d.eq;if(!ac&&preset!='Выключен'){ac=new AudioContext;bands=[['lowshelf',120],['peaking',1500],['highshelf',6000]].map(([type,f])=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;return n});
+   ac.createMediaElementSource(au).connect(bands[0]).connect(bands[1]).connect(bands[2]).connect(ac.destination)}
+  if(ac){ac.resume();bands.forEach((b,i)=>b.gain.value=PRESETS[preset][i])}eq()})}
+au.addEventListener('play',()=>ac?.resume());
+
+Object.assign(acts,{devices:()=>devices(),timer,queue:showQueue,eq,offline:()=>{panel('Офлайн',`<p class="note">Прослушанные треки с Google Диска сохраняются в телефоне (до ${LIMIT}) и играют без интернета и входа. Сейчас сохранено: ${saved_.size}.</p><button data-k="${keepOn()?0:1}">${keepOn()?'Не сохранять новые':'Сохранять прослушанные'}</button><button data-k="clear">Удалить сохранённые</button>`,async d=>{
+  if(d.k=='clear'){await caches.delete('nit-tracks');saved_.clear()}else localStorage.nitKeep=d.k;sheet.close();label()})}});
+
+/* ── свайп по обложке ── */
+let x0=null;const deck=$('#big .deck');deck.style.touchAction='pan-y';
+deck.ontouchstart=e=>x0=e.touches[0].clientX;deck.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(x0!==null&&Math.abs(d)>60)d<0?acts.next():step(-1);x0=null};
+
+/* ── продолжить с того же места ── */
+let resume=null;try{resume=JSON.parse(localStorage.nitLast||'null')}catch{}
+let lastSave=0;au.addEventListener('timeupdate',()=>{if(cur&&au.currentTime&&Date.now()-lastSave>4000){lastSave=Date.now();localStorage.nitLast=JSON.stringify({id:cur.id,at:au.currentTime})}});
+au.addEventListener('loadedmetadata',()=>{if(resume&&cur?.id==resume.id){au.currentTime=resume.at}resume=null});
+const afterRefresh=refresh;refresh=function(){afterRefresh();label();if(resume&&!cur){const t=tracks.find(t=>t.id==resume.id);if(t){cur=t;queue=tracks.slice();$('#bar').hidden=false;$('#side').hidden=false;show();upNext();paint()}}};
 </script></body></html>
