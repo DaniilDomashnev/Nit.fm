@@ -172,10 +172,19 @@ body.playing .row.on [data-like]{position:relative}body.playing .row.on .t b::af
 html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after{animation:none!important;transition:none!important}
 html[data-anim=off] .notes{display:none}
 @media(max-width:760px){#sheet{width:100%;max-width:100%;margin:auto auto 0;border-radius:44px 44px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+.presets{display:flex;flex-wrap:wrap;gap:8px}.presets button{padding:11px 16px;border-radius:22px;background:var(--fill);font-weight:700}.presets button.on{background:var(--ink);color:var(--paper)}
+.bands{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0}.bands label{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;font-weight:700}
+#sheet .bands input{writing-mode:vertical-lr;direction:rtl;flex:none;width:30px;height:170px;padding:0;background:linear-gradient(var(--fill),var(--fill)) center/10px 100% no-repeat;border-radius:0;touch-action:none}
+.bal{display:flex;align-items:center;gap:12px;padding:0 6px;font-size:12px}#sheet .bal input{padding:0;background:linear-gradient(var(--fill),var(--fill)) center/100% 10px no-repeat}
+/* плавность: без перерисовки больших слоёв на каждом кадре */
+body{background-attachment:scroll}.top{filter:none}.top::after{animation:none!important}#sheet::backdrop{backdrop-filter:none}
+.blob{animation:pop .5s var(--spring) backwards}.blob:nth-child(n){animation-delay:0s}.blob:hover{animation:morph 2s ease-in-out infinite alternate}
+#big:not(.open) *{animation:none!important}
+html.hidden *,html.hidden *::after{animation-play-state:paused!important}
 </style></head><body>
 
 <nav><b>Nit.fm</b><button data-tab="4"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Коллекция</button><button data-tab="0"><svg viewBox="0 0 24 24"><path d="M9 4v10.500A3.500 3.500 0 1 0 11 18V8h8V4z"/></svg>Треки</button><button data-tab="1"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-9 16-9 16 0z"/></svg>Артисты</button><button data-tab="2"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Альбомы</button><button data-tab="5"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zM3 10h13v2H3zM3 15h8v2H3zM18 10v6.2a3 3 0 1 0 2 2.8v-7h2v-2z"/></svg>Плейлисты</button></nav>
-<aside id="side" hidden><div class="deck"><i class="vinyl"></i><i class="cover"></i></div><h2 class="title"></h2><p class="artist mut"></p><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Эквалайзер</span></button></div><div class="sheet2"><h3>Дальше</h3><div id="next"></div></div></aside>
+<aside id="side" hidden><div class="deck"><i class="vinyl"></i><i class="cover"></i></div><h2 class="title"></h2><p class="artist mut"></p><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Мой звук</span></button></div><div class="sheet2"><h3>Дальше</h3><div id="next"></div></div></aside>
 <main><div class="top"><div><button id="back" aria-label="Назад" hidden>‹</button><h1 id="head"></h1><button id="all" class="pri" hidden>▶︎ Играть</button><button id="theme2" aria-label="Настройки"><svg viewBox="0 0 24 24"><path d="M3 6h9.2a3 3 0 0 1 5.6 0H21v2h-3.2a3 3 0 0 1-5.6 0H3zm0 10h3.2a3 3 0 0 1 5.6 0H21v2h-9.2a3 3 0 0 1-5.6 0H3z"/></svg></button><button id="add">Папка</button></div><input type="search" id="q" placeholder="Поиск"></div>
 <div id="empty"><div class="hero"><div class="words"><h2>Что послушаем сегодня?</h2><small>Здесь будет только твоя музыка.</small></div><svg class="art girl" viewBox="0 0 320 300" aria-hidden="true">
 <path class="soft" d="M62 72C104 14 214 6 266 68S300 214 240 256 82 282 40 214 24 126 62 72Z"/>
@@ -222,7 +231,7 @@ html[data-anim=off] .notes{display:none}
 <input type="file" id="files" webkitdirectory multiple hidden>
 <div id="bar" hidden><button id="now"><i class="cover"></i><span class="t"><b class="title"></b><small class="artist"></small></span></button><button data-act="fav" id="mfav" aria-label="В любимое"></button><button id="mini" data-act="play" aria-label="Играть или пауза"></button>
 <div class="mid" id="controls"></div><input type="range" id="vol" min="0" max="1" step="0.02" value="1" aria-label="Громкость"></div>
-<div id="big"><button id="close">Свернуть</button><div class="deck"><i class="vinyl"></i><i class="cover"></i><span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i></span></div><div class="panel"><div><h2 class="title"></h2><p class="artist"></p></div><div class="ctlbox"></div><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Эквалайзер</span></button></div></div></div>
+<div id="big"><button id="close">Свернуть</button><div class="deck"><i class="vinyl"></i><i class="cover"></i><span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i></span></div><div class="panel"><div><h2 class="title"></h2><p class="artist"></p></div><div class="ctlbox"></div><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Мой звук</span></button></div></div></div>
 <audio id="audio"></audio><dialog id="sheet"></dialog><div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),au=$('#audio');let H=76;
@@ -332,7 +341,7 @@ $('#add').onclick=$('#add2').onclick=()=>$('#files').click();$('#files').onchang
 $('#vol').oninput=e=>au.volume=e.target.value;
 $$('.seek').forEach(s=>s.oninput=()=>{if(au.duration)au.currentTime=s.value/1000*au.duration});
 const clock=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
-au.ontimeupdate=au.onloadedmetadata=()=>{$$('.seek').forEach(s=>s.value=au.duration?au.currentTime/au.duration*1000:0);$$('.at').forEach(e=>e.textContent=clock(au.currentTime));$$('.len').forEach(e=>e.textContent=clock(au.duration));document.body.style.setProperty('--done',(au.currentTime/au.duration*100||0)+'%')};
+au.ontimeupdate=au.onloadedmetadata=()=>{$$('.seek').forEach(s=>s.value=au.duration?au.currentTime/au.duration*1000:0);$$('.at').forEach(e=>e.textContent=clock(au.currentTime));$$('.len').forEach(e=>e.textContent=clock(au.duration));$$('.seek').forEach(s=>s.style.setProperty('--done',(au.currentTime/au.duration*100||0)+'%'))};
 au.onplay=au.onpause=()=>{document.body.classList.toggle('playing',!au.paused);$$('#play,#mini').forEach(b=>b.innerHTML=ic(au.paused?'play':'pause'))};au.onended=()=>{stat(cur).p++;saveStats();step(1)};au.onplaying=()=>fails=0;
 /* битый или неподдерживаемый файл не останавливает музыку */
 au.onerror=()=>{if(cur&&++fails<5){$$('.artist').forEach(e=>e.textContent='Файл не играет, включаю следующий');setTimeout(()=>step(1),800)}};
@@ -453,16 +462,26 @@ function showQueue(){const i=queue.indexOf(cur),rest=queue.slice(i+1,i+31);
   if(d.go){start(queue[d.go]);showQueue()}if(d.del){queue.splice(+d.del,1);upNext();showQueue()}})}
 
 /* ── эквалайзер ── */
-let ac,bands,preset='Выключен';
-const PRESETS={'Выключен':[0,0,0],'Больше баса':[8,0,0],'Голос':[-3,5,1],'Ярче':[0,0,6],'Мягко':[2,-1,-5]};
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 if(IOS)$$('[data-act=eq]').forEach(b=>b.remove());
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
-function eq(){if(IOS)return;panel('Эквалайзер',Object.keys(PRESETS).map(n=>dev('M5 3h2v18H5zm6 4h2v14h-2zm6-2h2v16h-2z',n,n==preset?'Выбрано':'',`data-eq="${n}"`,n==preset)).join(''),d=>{
-  preset=d.eq;if(!ac&&preset!='Выключен'){ac=new AudioContext;bands=[['lowshelf',120],['peaking',1500],['highshelf',6000]].map(([type,f])=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;return n});
-   ac.createMediaElementSource(au).connect(bands[0]).connect(bands[1]).connect(bands[2]).connect(ac.destination)}
-  if(ac){ac.resume();bands.forEach((b,i)=>b.gain.value=PRESETS[preset][i])}eq()})}
-au.addEventListener('play',()=>ac?.resume());
+let ac,bands,pan;
+const HZ=[['lowshelf',60,'Бас'],['peaking',230,'230'],['peaking',910,'910'],['peaking',3600,'3.6к'],['highshelf',12000,'Верх']];
+const PRESETS={'Ровно':[0,0,0,0,0],'Бас':[8,5,0,0,1],'Голос':[-3,0,4,4,0],'Ярко':[0,0,1,4,7],'Мягко':[2,1,0,-3,-5]};
+let sound_={g:[0,0,0,0,0],pan:0};try{sound_=JSON.parse(localStorage.nitSound)||sound_}catch{}
+const custom=()=>sound_.pan||sound_.g.some(Boolean);
+function apply(){if(IOS)return;if(!ac&&custom()){ac=new AudioContext;bands=HZ.map(([type,f])=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;return n});pan=ac.createStereoPanner();
+  bands.reduce((from,to)=>from.connect(to),ac.createMediaElementSource(au)).connect(pan).connect(ac.destination);if(sink&&sink!='default')ac.setSinkId?.(sink)}
+ if(ac){ac.resume();bands.forEach((b,i)=>b.gain.value=sound_.g[i]);pan.pan.value=sound_.pan}localStorage.nitSound=JSON.stringify(sound_)}
+function eq(){if(IOS)return;const same=n=>PRESETS[n].join()==sound_.g.join();
+ panel('Мой звук',`<div class="presets">${Object.keys(PRESETS).map(n=>`<button data-eq="${n}" class="${same(n)?'on':''}">${n}</button>`).join('')}</div>
+ <div class="bands">${HZ.map(([,,n],i)=>`<label><input type="range" min="-10" max="10" step="1" value="${sound_.g[i]}" data-b="${i}" aria-label="${n}"><span>${n}</span></label>`).join('')}</div>
+ <label class="bal">Левое<input type="range" min="-1" max="1" step="0.1" value="${sound_.pan}" data-pan aria-label="Баланс">Правое</label>`,d=>{
+  if(d.eq){sound_.g=[...PRESETS[d.eq]];apply();eq()}});
+ sheet.oninput=e=>{const t=e.target;if(t.dataset.b)sound_.g[t.dataset.b]=+t.value;else if('pan'in t.dataset)sound_.pan=+t.value;else return;apply();
+  sheet.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('on',same(b.dataset.eq)))}}
+au.addEventListener('play',apply);
+
 
 Object.assign(acts,{devices:()=>devices(),timer,queue:showQueue,eq,offline:()=>{panel('Офлайн',`<p class="note">Прослушанные треки с Google Диска сохраняются в телефоне (до ${LIMIT}) и играют без интернета и входа. Сейчас сохранено: ${saved_.size}.</p><button data-k="${keepOn()?0:1}">${keepOn()?'Не сохранять новые':'Сохранять прослушанные'}</button><button data-k="clear">Удалить сохранённые</button>`,async d=>{
   if(d.k=='clear'){await caches.delete('nit-tracks');saved_.clear()}else localStorage.nitKeep=d.k;sheet.close();label()})}});
@@ -489,4 +508,5 @@ function settings(){panel('Настройки',
   if(d.s=='anim')setAnim(document.documentElement.dataset.anim!='on');
   if(d.s=='keep'){localStorage.nitKeep=keepOn()?'0':'1';label()}settings()})}
 $('#theme2').onclick=settings;
+document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hidden',document.hidden));
 </script></body></html>
