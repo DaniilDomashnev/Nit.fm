@@ -126,6 +126,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;heigh
 #sheet .dev.on{background:var(--ink);color:var(--paper);box-shadow:var(--deep)}#sheet .dev.on i{background:var(--paper);color:var(--ink)}
 #sheet .q{display:flex;align-items:center;gap:6px}#sheet .q button{padding:10px 14px;border-radius:20px;text-align:left}#sheet .q button:first-child{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #sheet p.note{margin:10px 12px;color:var(--mut)}
+body.loading #play,body.loading #mini{position:relative}body.loading #play::after,body.loading #mini::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--mut);border-top-color:transparent;animation:spin .8s linear infinite}
+#toast{top:calc(12px + env(safe-area-inset-top));bottom:auto!important;translate:-50% -12px}#toast.on{translate:-50% 0}
 @media(min-width:761px){.top{top:16px;margin-top:16px;border-radius:40px 40px 0 0}.top::before{display:none}}
 @media(max-width:1099px){#side{display:none}main{margin-right:0}}
 @media(max-width:760px){
@@ -275,12 +277,12 @@ $('#theme2').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'
 const ready=new Map;
 function meta(t,file){tags(file,true).catch(()=>({})).then(x=>{if(t.drive)remember(t,x);if(cur!==t)return;show();URL.revokeObjectURL(coverUrl);coverUrl=x.cover?URL.createObjectURL(x.cover):'';$$('.cover').forEach(c=>c.style.backgroundImage=coverUrl?`url("${coverUrl}")`:'');
   if(navigator.mediaSession)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album,artwork:coverUrl?[{src:coverUrl}]:[]})})}
-function sound(t,file){au.src=URL.createObjectURL(file);au.play().catch(()=>{});meta(t,file)}
-function start(t){cur=t;recent=[t.id,...recent.filter(i=>i!=t.id)].slice(0,400);saveStats();au.pause();URL.revokeObjectURL(au.src);au.removeAttribute('src');$('#bar').hidden=false;$('#side').hidden=false;show();view.tab==4?refresh():paint();upNext();
+function sound(t,file){document.body.classList.remove('loading');au.src=URL.createObjectURL(file);au.play().catch(()=>{});meta(t,file)}
+function start(t){cur=t;recent=[t.id,...recent.filter(i=>i!=t.id)].slice(0,400);saveStats();au.pause();URL.revokeObjectURL(au.src);au.removeAttribute('src');document.body.classList.toggle('loading',!!t.drive);$('#bar').hidden=false;$('#side').hidden=false;show();view.tab==4?refresh():paint();upNext();
  if(!t.drive)return sound(t,t.file);
  const done=blob=>{if(cur!==t||au.getAttribute('src'))return;sound(t,blob);prefetch()};
  if(ready.has(t.id))return done(ready.get(t.id));
- toast('Загружаю с Google Диска…');download(t).then(done).catch(e=>{if(cur===t)toast(e.message)})}
+ download(t).then(done).catch(e=>{if(cur===t){document.body.classList.remove('loading');toast(e.message)}})}
 function show(){$$('.title').forEach(e=>e.textContent=cur.title);$$('.artist').forEach(e=>e.textContent=cur.artist);$$('[data-act=fav]').forEach(e=>e.classList.toggle('on',fav.has(cur.id)))}
 function like(t){fav.has(t.id)?fav.delete(t.id):fav.add(t.id);like.save();if(fav.has(t.id)&&stats[t.id])stats[t.id].no=0;if(cur)show();view.tab>=3?refresh():paint()}
 like.save=()=>{try{localStorage.nitFav=JSON.stringify([...fav])}catch{}};
