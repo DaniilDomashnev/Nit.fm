@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nit.fm</title><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@500;700&display=swap">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nit.fm</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101013"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@500;700&display=swap">
 <style>
 :root{--drip:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27420%27%20height%3D%2764%27%20viewBox%3D%270%200%20420%2064%27%3E%3Cpath%20d%3D%27M0%200H420V9C404%209%20398%2024%20383%2024C369%2024%20368%2012%20355%2012C339%2012%20346%2026%20342%2037C339%2050%20317%2050%20315%2037C312%2024%20320%2014%20304%2013C286%2012%20284%2028%20265%2028C248%2028%20246%2013%20231%2013C214%2013%20222%2031%20218%2048C215%2066%20190%2066%20188%2048C185%2031%20193%2017%20178%2015C162%2013%20156%2025%20140%2025C123%2025%20122%2011%20105%2011C90%2011%2096%2019%2093%2027C90%2037%2073%2037%2071%2027C68%2018%2072%2012%2054%2011C35%2010%2030%2022%2016%2021C7%2020%207%209%200%209Z%27/%3E%3C/svg%3E");--wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27420%27%20height%3D%2734%27%20viewBox%3D%270%200%20420%2034%27%3E%3Cpath%20d%3D%27M0%2030C40%2030%2045%204%2090%206S150%2030%20200%2022S262%200%20312%208S372%2034%20420%2030V34H0Z%27/%3E%3C/svg%3E")}
 :root{color-scheme:light;--bg:#e4e4e7;--bg2:#f6f6f7;--card:#fff;--fill:#ededf0;--ink:#101013;--ink2:#2b2b31;--paper:#fff;--mut:#74747d;--soft:#dcdce0;--line:#10101318;
@@ -181,6 +181,35 @@ body{background-attachment:scroll}.top{filter:none}.top::after{animation:none!im
 .blob{animation:pop .5s var(--spring) backwards}.blob:nth-child(n){animation-delay:0s}.blob:hover{animation:morph 2s ease-in-out infinite alternate}
 #big:not(.open) *{animation:none!important}
 html.hidden *,html.hidden *::after{animation-play-state:paused!important}
+/* ── тема «Ночь»: чёрная, темнее тёмной ── */
+:root[data-theme=night]{color-scheme:dark;--bg:#000;--bg2:#000;--card:#0a0a0c;--fill:#141417;--ink:#b4b4bc;--ink2:#d0d0d6;--paper:#000;--mut:#6c6c75;--soft:#111114;--line:#ffffff12;
+ --far:0 0 0 1px #ffffff10;--lift:0 0 0 1px #ffffff12;--deep:0 0 0 1px #ffffff24}
+/* большие заливки тоже чёрные, чтобы ничего не слепило */
+:root[data-theme=night] :is(.top,#big .panel,#sheet h3,.liked,#side .sheet2,.row.on,.blob){--ink:#111114;--ink2:#1b1b1f;--paper:#b4b4bc}
+:root[data-theme=night] .top :is(#back,#theme2,#add,#all,#q){background:#000!important;color:#b4b4bc!important;box-shadow:0 0 0 1px #ffffff18}
+:root[data-theme=night] :is(.row.on,.blob,.liked){box-shadow:0 0 0 1px #ffffff30}
+:root[data-theme=night] .art{--ink:#4a4a53}
+:root[data-theme=night] .cover{filter:grayscale(1) brightness(.65)}
+/* ── тема «Сакура»: розовая, с лепестками ── */
+:root[data-theme=sakura]{--bg:#fbdbe7;--bg2:#fff3f7;--card:#fffafc;--fill:#fde5ee;--ink:#6d1f47;--ink2:#a9426f;--paper:#fff5f9;--mut:#9c5a76;--soft:#f9c6d9;--line:#6d1f4720;
+ --far:10px 22px 36px #6d1f4730,2px 5px 10px #6d1f471c;--lift:0 6px 0 #edb4c9,8px 20px 30px #6d1f4730;--deep:0 6px 0 #430f2a,10px 22px 34px #6d1f4750}
+:root[data-theme=night] nav{background:#0a0a0c;box-shadow:0 0 0 1px #ffffff12}
+:root[data-theme=night] nav button.on{background:#1b1b1f;color:#d0d0d6;box-shadow:none}
+:root[data-theme=sakura] nav{background:linear-gradient(160deg,#a9426f,#6d1f47 45%)}
+:root[data-theme=sakura] nav button{color:#f6c9da}:root[data-theme=sakura] nav button.on{color:#6d1f47}
+@media(max-width:760px){
+:root[data-theme=night] nav button.on{background:none}:root[data-theme=night] nav button.on svg{background:#b4b4bc;color:#000;box-shadow:0 0 0 7px #0a0a0c}
+:root[data-theme=sakura] nav button.on svg{color:#6d1f47;box-shadow:0 0 0 7px #872f59,0 12px 14px #0004}
+:root[data-theme=sakura] nav button.on{color:#fff}}
+:root[data-theme=sakura] body::before{content:"";position:fixed;z-index:-1;left:0;right:0;top:-420px;bottom:0;pointer-events:none}
+:root[data-theme=sakura] body::before{background-image:radial-gradient(7px 4px at 40px 50px,#f28cb1 98%,transparent),radial-gradient(5px 8px at 210px 160px,#f7a8c4 98%,transparent),radial-gradient(8px 5px at 120px 310px,#ee7da7 98%,transparent),radial-gradient(4px 6px at 290px 390px,#f7a8c4 98%,transparent);background-size:340px 420px;opacity:.75;animation:petals 14s linear infinite}
+@keyframes petals{to{translate:0 420px}}
+html.hidden *::before{animation-play-state:paused!important}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}.themes button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;border-radius:24px;font-size:11px;font-weight:700;background:var(--fill)}
+.themes i{width:40px;height:40px;border-radius:50%;box-shadow:0 3px 8px #0005,inset 0 0 0 2px #8886}.themes button.on{background:var(--ink);color:var(--paper)}
+#sheet>button.drop-acc{margin:0 0 14px;background:none;color:var(--mut);font-size:12px;text-align:center;padding:4px}
+#sheet .dev span{min-width:0;overflow-wrap:anywhere}
+#toast{white-space:normal;width:max-content;max-width:calc(100% - 24px);text-align:center}
 </style></head><body>
 
 <nav><b>Nit.fm</b><button data-tab="4"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Коллекция</button><button data-tab="0"><svg viewBox="0 0 24 24"><path d="M9 4v10.500A3.500 3.500 0 1 0 11 18V8h8V4z"/></svg>Треки</button><button data-tab="1"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-9 16-9 16 0z"/></svg>Артисты</button><button data-tab="2"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Альбомы</button><button data-tab="5"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zM3 10h13v2H3zM3 15h8v2H3zM18 10v6.2a3 3 0 1 0 2 2.8v-7h2v-2z"/></svg>Плейлисты</button></nav>
@@ -219,7 +248,7 @@ html.hidden *,html.hidden *::after{animation-play-state:paused!important}
 <path class="shine" d="M91 130v26M229 130v26"/>
 <path class="orbit front" d="M300 118c12 40-58 88-140 102S48 228 27 196"/>
 <g class="ink float"><path d="M44 58l5 14 14 5-14 5-5 14-5-14-14-5 14-5zM282 196l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="272" cy="52" r="11"/><circle cx="34" cy="142" r="6"/><path d="M252 18v30a10 9 0 1 0 6 8V32l14 4v-10z"/></g>
-</svg></button><h3>Исполнители</h3><div id="arts"></div><button class="liked" id="liked"><i>♥</i><span>Мне нравится<small id="count"></small></span></button><button class="gd">Обновить с Google Диска</button><button class="gd keep" data-act="offline"></button><h3 id="sub"></h3></div>
+</svg></button><h3>Исполнители</h3><div id="arts"></div><button class="liked" id="liked"><i>♥</i><span>Мне нравится<small id="count"></small></span></button><button class="gd">Мои Google Диски</button><button class="gd keep" data-act="offline"></button><h3 id="sub"></h3></div>
 <button id="plnew" hidden>＋ Новый плейлист</button><button id="pldel" hidden>Удалить плейлист</button><div id="none" hidden><svg class="art drop" viewBox="0 0 200 180" aria-hidden="true">
 <path class="ink" d="M100 14c22 34 58 56 58 96 0 34-26 58-58 58s-58-24-58-58c0-40 36-62 58-96z"/>
 <path class="shine" d="M62 112c0-16 8-28 16-38"/>
@@ -296,14 +325,29 @@ function refresh(){const{tab,group}=view,q=$('#q').value.toLowerCase(),grouped=(
  $('#plnew').hidden=tab!=5||group!==null;$('#pldel').hidden=tab!=5||group===null;$('#none').hidden=!tracks.length||!!items.length||(tab==4&&!q);$('#plhint').textContent=q?'Ничего не нашлось. Попробуй другое название.':tab==5?(group===null?'Создай первый плейлист.':'Здесь пусто. Нажми ⋯ у любого трека и добавь его сюда.'):'Здесь пока пусто. Отмечай треки сердечком.';
  if(tab==4){const c=new Map;for(const t of tracks)c.set(t.artist,(c.get(t.artist)||0)+1);$('#arts').innerHTML=[...c].sort((a,b)=>b[1]-a[1]).slice(0,16).map(([n,k])=>`<button class="blob" data-art="${esc(n)}"><i>${esc([...n][0])}</i><b>${esc(n)}</b></button>`).join('')}
  paint()}
+const nodes=new Map,maker=document.createElement('template');
+const motion=()=>document.documentElement.dataset.anim!='off'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lastY=0,down=1;
+/* строка «влетает», когда показывается из-под шапки или нижней панели */
+const io=new IntersectionObserver(es=>{let n=0;for(const e of es){const el=e.target;if(!e.isIntersecting){el._in=false;continue}if(el._in)continue;el._in=true;if(!motion())continue;
+ const tile=el.classList.contains('tile');
+ el.animate([tile?{opacity:0,scale:.55,translate:`0 ${down*40}px`,rotate:(el.dataset.i%2?8:-8)+'deg'}:{opacity:0,scale:.88,translate:`${el.dataset.i%2?56:-56}px ${down*26}px`,rotate:(el.dataset.i%2?2.5:-2.5)+'deg'},{opacity:1,scale:1,translate:'0 0',rotate:'0deg'}],
+  {duration:460,delay:Math.min(n++,8)*35,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'})}},{rootMargin:innerWidth<=760?'-120px 0px -130px 0px':'-120px 0px -70px 0px'});
+function clearList(){io.disconnect();nodes.clear();$('#list').textContent=''}
 function paint(){const list=$('#list'),tiles=items.length&&!items[0].file,cols=tiles?Math.max(2,Math.floor(list.clientWidth/170)):1,h=tiles?186:H=76,rows=Math.ceil(items.length/cols);
- list.style.height=rows*h+'px';const from=Math.max(0,Math.floor((scrollY-list.offsetTop)/h)-4),start=from*cols;
- list.innerHTML=items.slice(start,start+(Math.ceil(innerHeight/h)+9)*cols).map((t,j)=>{const i=start+j;
-  if(t.file)return`<div class="row ${t===cur?'on':''}" style="top:${i*h}px" data-i="${i}">${pic(t)}<button class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></button><button data-like aria-label="В любимое">${fav.has(t.id)?'♥\uFE0E':'♡\uFE0E'}</button><button data-more aria-label="Ещё">⋯</button></div>`;
-  const pos=`style="top:${Math.floor(i/cols)*h}px;left:${i%cols*100/cols}%;width:${100/cols}%;height:${h}px" data-i="${i}"`,first=esc([...t.name][0]||'♪');
-  return view.tab==1?`<button class="tile" ${pos}><span class="blob"><i>${first}</i><b>${esc(t.name)}</b><small>Треков: ${t.n}</small></span></button>`:`<button class="tile" ${pos}><span class="sleeve"><i>${first}</i></span><b>${esc(t.name)}</b><small>Треков: ${t.n}</small></button>`}).join('')}
-let frame;addEventListener('scroll',()=>{frame||=requestAnimationFrame(()=>{frame=0;paint()})},{passive:true});addEventListener('resize',paint);
-function go(next,push=true){const m=$('main');m.classList.remove('enter');m.offsetWidth;m.classList.add('enter');if(push)history.pushState(next,'');view=next;$('#q').value='';scrollTo(0,0);refresh()}
+ list.style.height=rows*h+'px';const from=Math.max(0,Math.floor((scrollY-list.offsetTop)/h)-4),start=from*cols,end=Math.min(items.length,start+(Math.ceil(innerHeight/h)+9)*cols);
+ for(const[i,el]of nodes)if(i<start||i>=end){io.unobserve(el);el.remove();nodes.delete(i)}
+ for(let i=start;i<end;i++){const t=items[i];let html;
+  if(t.file)html=`<div class="row ${t===cur?'on':''}" style="top:${i*h}px" data-i="${i}">${pic(t)}<button class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></button><button data-like aria-label="В любимое">${fav.has(t.id)?'♥\uFE0E':'♡\uFE0E'}</button><button data-more aria-label="Ещё">⋯</button></div>`;
+  else{const pos=`style="top:${Math.floor(i/cols)*h}px;left:${i%cols*100/cols}%;width:${100/cols}%;height:${h}px" data-i="${i}"`,first=esc([...t.name][0]||'♪');
+   html=view.tab==1?`<button class="tile" ${pos}><span class="blob"><i>${first}</i><b>${esc(t.name)}</b><small>Треков: ${t.n}</small></span></button>`:`<button class="tile" ${pos}><span class="sleeve"><i>${first}</i></span><b>${esc(t.name)}</b><small>Треков: ${t.n}</small></button>`}
+  let el=nodes.get(i);if(el&&el._html===html)continue;
+  maker.innerHTML=html;const fresh=maker.content.firstChild;
+  if(el&&el.tagName==fresh.tagName){el.className=fresh.className;el.style.cssText=fresh.style.cssText;el.innerHTML=fresh.innerHTML}
+  else{if(el){io.unobserve(el);el.remove()}el=fresh;nodes.set(i,el);list.append(el);io.observe(el)}
+  el._html=html}}
+let frame;addEventListener('scroll',()=>{frame||=requestAnimationFrame(()=>{frame=0;down=scrollY>=lastY?1:-1;lastY=scrollY;paint()})},{passive:true});addEventListener('resize',paint);
+function go(next,push=true){const m=$('main');m.classList.remove('enter');m.offsetWidth;m.classList.add('enter');if(push)history.pushState(next,'');view=next;$('#q').value='';scrollTo(0,0);down=1;lastY=0;clearList();refresh()}
 onpopstate=e=>{$('#big').classList.remove('open');go(e.state||{tab:4,group:null},false)};
 
 let coverUrl='';
@@ -311,14 +355,15 @@ function upNext(){const i=queue.indexOf(cur);$('#next').innerHTML=queue.slice(i+
 $('#next').onclick=e=>{const b=e.target.closest('[data-q]');if(b)start(queue[b.dataset.q])};
 /* убираем приписки сайтов вроде [muzmo.ru] */
 const clean=t=>{for(const k of['title','artist','album'])t[k]=t[k].replace(/\s*[\[(][^\])]*\.(ru|net|com|org|me|fm)[\])]\s*/gi,' ').trim()||t[k];return t};
-const setTheme=v=>{document.documentElement.dataset.theme=v;try{localStorage.nitTheme2=v}catch{}};
+const BAR={light:'#101013',dark:'#f1f1f3',night:'#111114',sakura:'#6d1f47'};
+const setTheme=v=>{document.documentElement.dataset.theme=v;document.querySelector('meta[name=theme-color]').content=BAR[v]||BAR.light;try{localStorage.nitTheme2=v}catch{}};
 let saved;try{saved=localStorage.nitTheme2}catch{}setTheme(saved||'light');
 $('#theme2').onclick=()=>setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
 const ready=new Map;
 function meta(t,file){tags(file,true).catch(()=>({})).then(x=>{if(t.drive)remember(t,x);if(cur!==t)return;show();URL.revokeObjectURL(coverUrl);coverUrl=x.cover?URL.createObjectURL(x.cover):'';$$('.cover').forEach(c=>c.style.backgroundImage=coverUrl?`url("${coverUrl}")`:'');
   if(navigator.mediaSession)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album,artwork:coverUrl?[{src:coverUrl}]:[]})})}
 function sound(t,file){document.body.classList.remove('loading');au.src=URL.createObjectURL(file);au.play().catch(()=>{});meta(t,file)}
-function start(t){cur=t;recent=[t.id,...recent.filter(i=>i!=t.id)].slice(0,400);saveStats();au.pause();URL.revokeObjectURL(au.src);au.removeAttribute('src');document.body.classList.toggle('loading',!!t.drive);$('#bar').hidden=false;$('#side').hidden=false;show();view.tab==4?refresh():paint();upNext();
+function start(t){const changed=cur&&cur!==t,way=dir;dir=1;cur=t;recent=[t.id,...recent.filter(i=>i!=t.id)].slice(0,400);saveStats();au.pause();URL.revokeObjectURL(au.src);au.removeAttribute('src');document.body.classList.toggle('loading',!!t.drive);$('#bar').hidden=false;$('#side').hidden=false;show();view.tab==4?refresh():paint();upNext();if(changed)flip(way);
  if(!t.drive)return sound(t,t.file);
  const done=blob=>{if(cur!==t||au.getAttribute('src'))return;sound(t,blob);prefetch()};
  if(ready.has(t.id))return done(ready.get(t.id));
@@ -326,7 +371,11 @@ function start(t){cur=t;recent=[t.id,...recent.filter(i=>i!=t.id)].slice(0,400);
 function show(){$$('.title').forEach(e=>e.textContent=cur.title);$$('.artist').forEach(e=>e.textContent=cur.artist);$$('[data-act=fav]').forEach(e=>e.classList.toggle('on',fav.has(cur.id)))}
 function like(t){fav.has(t.id)?fav.delete(t.id):fav.add(t.id);like.save();if(fav.has(t.id)&&stats[t.id])stats[t.id].no=0;if(cur)show();view.tab>=3?refresh():paint()}
 like.save=()=>{try{localStorage.nitFav=JSON.stringify([...fav])}catch{}};
-function step(d){if(!queue.length)return;let i=queue.indexOf(cur)+d;
+let dir=1;
+function flip(d){if(!motion())return;const o={duration:480,easing:'cubic-bezier(.2,1.2,.4,1)'};
+ $$('.deck').forEach(e=>e.animate([{opacity:0,translate:`${d*120}px 0`,rotate:`${d*9}deg`,scale:.85},{opacity:1,translate:'0 0',rotate:'0deg',scale:1}],o));
+ $$('#big .panel>div:first-child,#side .title,#side .artist,#now').forEach(e=>e.animate([{opacity:0,translate:`${d*50}px 0`},{opacity:1,translate:'0 0'}],o))}
+function step(d){if(!queue.length)return;dir=d<0?-1:1;let i=queue.indexOf(cur)+d;
  if(wave){if(i>=queue.length-1)queue.push(...pickWave(20));return start(queue[Math.max(0,Math.min(i,queue.length-1))])}if(shuffle&&d>0&&queue.length>1){do i=Math.random()*queue.length|0;while(queue[i]===cur)}start(queue[(i+queue.length)%queue.length])}
 const acts={play:()=>cur&&!au.getAttribute('src')?start(cur):au.paused?au.play():au.pause(),prev:()=>au.currentTime>3?au.currentTime=0:step(-1),next:()=>{if(cur&&au.currentTime<30){stat(cur).s++;saveStats()}step(1)},dislike:()=>{stat(cur).no=1;fav.delete(cur.id);like.save();show();step(1)},fav:()=>like(cur),
  shuffle:()=>{shuffle=!shuffle;$$('[data-act=shuffle]').forEach(b=>b.classList.toggle('on',shuffle))},repeat:()=>{au.loop=!au.loop;$$('[data-act=repeat]').forEach(b=>b.classList.toggle('on',au.loop))}};
@@ -369,44 +418,78 @@ $('#pldel').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.
 history.replaceState(view,'');refresh();
 /* Google Диск: список файлов хранится на устройстве, сами треки скачиваются при прослушивании */
 const gsi=document.createElement('script');gsi.src='https://accounts.google.com/gsi/client';document.head.append(gsi);
-let token='',until=0,waiting=null;try{({token='',until=0}=JSON.parse(sessionStorage.nitToken||'{}'))}catch{}
-function getToken(){if(token&&Date.now()<until)return Promise.resolve(token);if(waiting)return waiting;
+const tokens={},waiting=new Map;
+try{Object.assign(tokens,JSON.parse(sessionStorage.nitTokens||'{}'));const old=JSON.parse(sessionStorage.nitToken||'null');if(old&&!tokens[''])tokens['']=old}catch{}
+let accounts=[];try{accounts=JSON.parse(localStorage.nitAccounts||'[]')}catch{}
+const saveAccounts=()=>{try{localStorage.nitAccounts=JSON.stringify(accounts)}catch{}},saveTokens=()=>{try{sessionStorage.nitTokens=JSON.stringify(tokens)}catch{}};
+const valid=acc=>tokens[acc]&&Date.now()<tokens[acc].until;
+/* acc — почта аккаунта; pick — показать выбор аккаунта при добавлении нового */
+function getToken(acc,pick){if(!pick&&valid(acc))return Promise.resolve(tokens[acc].token);const slot=pick?'+':acc;if(waiting.has(slot))return waiting.get(slot);
  const id=localStorage.nitGid;if(!id)return Promise.reject(Error('Сначала подключи Google Диск'));
  if(!window.google?.accounts)return Promise.reject(Error('Нет связи с Google. Проверь интернет и нажми ещё раз'));
- return waiting=new Promise((ok,no)=>{const fail=e=>{waiting=null;const c=e?.type||e?.error||'unknown';no(Error(({popup_failed_to_open:'Браузер не открыл окно Google. Разреши всплывающие окна',popup_closed:'Окно Google закрылось до окончания входа',access_denied:'Google не дал доступ. Проверь тестовых пользователей'}[c]||'Не удалось войти в Google')+' ('+c+')'))};
-  google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.readonly',error_callback:fail,callback:r=>{if(!r.access_token)return fail(r);waiting=null;token=r.access_token;until=Date.now()+(r.expires_in-60)*1000;try{sessionStorage.nitToken=JSON.stringify({token,until})}catch{}ok(token)}}).requestAccessToken({prompt:''})})}
-async function api(path){const key=await getToken(),r=await fetch('https://www.googleapis.com/drive/v3/files'+path,{headers:{Authorization:'Bearer '+key}});
- if(r.status==401){token='';throw Error('Вход устарел, нажми ▶ ещё раз')}if(!r.ok)throw Error('Google Диск ответил ошибкой '+r.status);return r}
+ const p=new Promise((ok,no)=>{const fail=e=>{waiting.delete(slot);const c=e?.type||e?.error||'unknown';no(Error(({popup_failed_to_open:'Браузер не открыл окно Google. Нажми ▶ ещё раз или разреши всплывающие окна',popup_closed:'Окно Google закрылось до окончания входа',access_denied:'Google не дал доступ. Проверь тестовых пользователей'}[c]||'Не удалось войти в Google')+' ('+c+')'))};
+  google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.readonly',login_hint:acc||undefined,error_callback:fail,callback:r=>{if(!r.access_token)return fail(r);waiting.delete(slot);const got={token:r.access_token,until:Date.now()+(r.expires_in-60)*1000};if(pick)return ok(got);tokens[acc]=got;saveTokens();ok(got.token)}}).requestAccessToken({prompt:pick?'select_account':''})});
+ waiting.set(slot,p);return p}
+async function api(path,acc){const key=await getToken(acc),r=await fetch('https://www.googleapis.com/drive/v3/'+path,{headers:{Authorization:'Bearer '+key}});
+ if(r.status==401){delete tokens[acc];saveTokens();throw Error('Вход устарел, нажми ▶ ещё раз')}if(!r.ok)throw Error('Google Диск ответил ошибкой '+r.status);return r}
 const loading=new Map;
 function download(t){if(!loading.has(t.id))loading.set(t.id,fetchTrack(t).then(b=>{ready.set(t.id,b);if(ready.size>3)ready.delete(ready.keys().next().value);return b}).finally(()=>loading.delete(t.id)));return loading.get(t.id)}
-function prefetch(){const n=!shuffle&&queue[queue.indexOf(cur)+1];if(n&&n.drive&&!ready.has(n.id)&&token&&Date.now()<until)download(n).catch(()=>{})}
+function prefetch(){const n=!shuffle&&queue[queue.indexOf(cur)+1];if(n&&n.drive&&!ready.has(n.id)&&valid(n.acc))download(n).catch(()=>{})}
 const store=(mode,fn)=>dbReady.then(()=>db&&new Promise(done=>{const r=fn(db.transaction('tags',mode).objectStore('tags'));r.onsuccess=()=>done(r.result);r.onerror=()=>done()}));
 let saving=Promise.resolve();
 function remember(t,x){const got={};for(const k of['title','artist','album'])if(x[k])got[k]=x[k];if(!Object.keys(got).length)return;Object.assign(t,got);clean(t);refresh();
  saving=saving.then(async()=>{const c=await cacheGet();c[t.key]=got;await store('readwrite',s=>s.put(c,'all'))})}
-async function useDrive(files){const my=++run;await dbReady;const c=await cacheGet();if(my!=run)return;
- tracks=files.map(f=>{const name=f.name.replace(/\.[^.]+$/,''),m=name.match(/^(.+?) [-–—] (.+)$/),id='gd:'+f.id,key=id+f.size;
-  return{file:{name:f.name},drive:f.id,id,key,title:m?m[2]:name,artist:m?m[1]:'Неизвестный исполнитель',album:'Без альбома',...c[key]}}).map(clean).sort((a,b)=>a.title.localeCompare(b.title));refresh()}
-async function connect(){if(!localStorage.nitGid){const id=(prompt('Вставь Client ID из Google Cloud (заканчивается на .apps.googleusercontent.com)')||'').trim();if(!id)return;localStorage.nitGid=id}
- try{await getToken();toast('Читаю Google Диск…');
-  const all=async(q,fields)=>{const out=[];let page='';do{const u=new URLSearchParams({q,pageSize:1000,fields:`nextPageToken,files(${fields})`});if(page)u.set('pageToken',page);
-   const r=await(await api('?'+u)).json();out.push(...r.files);page=r.nextPageToken}while(page);return out};
-  /* только папка NitFM и всё, что внутри неё */
-  const dirs=await all("mimeType='application/vnd.google-apps.folder' and trashed=false",'id,name,parents'),inside=new Set(dirs.filter(d=>d.name.trim().toLowerCase()=='nitfm').map(d=>d.id));
-  if(!inside.size)return toast('На Диске нет папки NitFM');
-  for(const id of inside)for(const d of dirs)if(d.parents?.includes(id))inside.add(d.id);
-  const files=(await all("(mimeType contains 'audio/' or mimeType='application/ogg') and trashed=false",'id,name,size,parents')).filter(f=>f.parents?.some(x=>inside.has(x)));
-  if(!files.length)return toast('В папке NitFM нет музыки');
-  await store('readwrite',s=>s.put(files,'drive'));await useDrive(files);toast('Треков на Диске: '+files.length)}
- catch(e){if(!token&&confirm(e.message+'. Ввести Client ID заново?'))delete localStorage.nitGid;else toast(e.message)}}
-$$('.gd:not(.keep)').forEach(b=>b.onclick=e=>{e.stopPropagation();connect()});
-store('readonly',s=>s.get('drive')).then(f=>{if(f&&!tracks.length)useDrive(f)});
+/* списки файлов по аккаунтам: {почта: файлы}. Старый формат (один диск) — под пустым ключом */
+let drives={};
+const drivesReady=store('readonly',s=>s.get('drive')).then(v=>{drives=Array.isArray(v)?{'':v}:v||{}});
+const saveDrives=()=>store('readwrite',s=>s.put(drives,'drive'));
+async function useDrive(){const my=++run;await dbReady;const c=await cacheGet();if(my!=run)return;
+ const all=new Map;for(const[acc,files]of Object.entries(drives))for(const f of files)if(!all.has(f.id))all.set(f.id,{...f,acc});
+ tracks=[...all.values()].map(f=>{const name=f.name.replace(/\.[^.]+$/,''),m=name.match(/^(.+?) [-–—] (.+)$/),id='gd:'+f.id,key=id+f.size;
+  return{file:{name:f.name},drive:f.id,acc:f.acc,id,key,title:m?m[2]:name,artist:m?m[1]:'Неизвестный исполнитель',album:'Без альбома',...c[key]}}).map(clean).sort((a,b)=>a.title.localeCompare(b.title));
+ /* то, что стоит в очереди, переносим на новые объекты */
+ const by=new Map(tracks.map(t=>[t.id,t]));queue=queue.map(t=>t.drive?by.get(t.id):t).filter(Boolean);
+ if(cur?.drive){if(by.has(cur.id))cur=by.get(cur.id);else{au.pause();au.removeAttribute('src');cur=null;$('#bar').hidden=$('#side').hidden=true;$('#big').classList.remove('open');document.body.classList.remove('loading','playing')}}
+ refresh();if(cur)upNext()}
+function clientId(){if(localStorage.nitGid)return true;const id=(prompt('Вставь Client ID из Google Cloud (заканчивается на .apps.googleusercontent.com)')||'').trim();if(id)localStorage.nitGid=id;return!!id}
+function failed(e){if(!accounts.length&&!drives['']&&confirm(e.message+'. Ввести Client ID заново?'))delete localStorage.nitGid;else toast(e.message)}
+async function sync(acc){await getToken(acc);toast('Читаю Google Диск…');
+ const all=async(q,fields)=>{const out=[];let page='';do{const u=new URLSearchParams({q,pageSize:1000,fields:`nextPageToken,files(${fields})`});if(page)u.set('pageToken',page);
+  const r=await(await api('files?'+u,acc)).json();out.push(...r.files);page=r.nextPageToken}while(page);return out};
+ /* только папка NitFM и всё, что внутри неё */
+ const dirs=await all("mimeType='application/vnd.google-apps.folder' and trashed=false",'id,name,parents'),inside=new Set(dirs.filter(d=>d.name.trim().toLowerCase()=='nitfm').map(d=>d.id));
+ if(!inside.size)return toast('На этом Диске нет папки NitFM');
+ for(const id of inside)for(const d of dirs)if(d.parents?.includes(id))inside.add(d.id);
+ const files=(await all("(mimeType contains 'audio/' or mimeType='application/ogg') and trashed=false",'id,name,size,parents')).filter(f=>f.parents?.some(x=>inside.has(x)));
+ await drivesReady;drives[acc]=files;
+ /* это тот же диск, что был подключён до обновления, — убираем старую копию */
+ if(acc&&drives['']){const ids=new Set(files.map(f=>f.id));if(drives[''].some(f=>ids.has(f.id))){delete drives[''];delete tokens['']}}
+ await saveDrives();await useDrive();toast(files.length?'Треков на этом Диске: '+files.length:'В папке NitFM нет музыки')}
+async function addDrive(){if(!clientId())return;
+ try{const got=await getToken('',true),r=await fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)',{headers:{Authorization:'Bearer '+got.token}});
+  if(!r.ok)throw Error('Google Диск ответил ошибкой '+r.status);const{user}=await r.json(),acc=user.emailAddress;
+  tokens[acc]=got;saveTokens();accounts=[...accounts.filter(a=>a.id!=acc),{id:acc,name:user.displayName||acc}];saveAccounts();await sync(acc);if(sheet.open)drivesPanel()}
+ catch(e){failed(e)}}
+async function removeDrive(acc){await drivesReady;const gone=drives[acc]||[];delete drives[acc];delete tokens[acc];saveTokens();accounts=accounts.filter(a=>a.id!=acc);saveAccounts();await saveDrives();
+ const left=new Set(Object.values(drives).flat().map(f=>f.id));
+ try{const c=await box();for(const f of gone)if(!left.has(f.id)){const u=urlOf({drive:f.id});await c.delete(u);saved_.delete(u);ready.delete('gd:'+f.id)}}catch{}
+ if(tracks.some(t=>t.drive))await useDrive();label()}
+const driveList=()=>[...accounts,...(drives['']?[{id:'',name:'Диск, подключённый раньше'}]:[])];
+async function drivesPanel(){await drivesReady;const list=driveList();
+ panel('Мои диски',list.map(a=>dev('M8 3h8l7 12-4 6H5l-4-6z',a.id||a.name,`Треков: ${(drives[a.id]||[]).length} · нажми, чтобы обновить`,`data-up="${esc(a.id)}"`)+`<button class="drop-acc" data-rm="${esc(a.id)}">Отключить этот диск</button>`).join('')
+  +`<button class="go2" data-add="1">＋ Добавить Google Диск</button><p class="note">Музыку берём из папки NitFM на каждом диске.</p>`,async d=>{
+  if(d.add)return addDrive();
+  if(d.up!==undefined){if(!clientId())return;try{await sync(d.up);if(sheet.open)drivesPanel()}catch(e){failed(e)}}
+  if(d.rm!==undefined&&confirm('Отключить этот диск? Его треки пропадут из приложения, на самом Диске всё останется.')){await removeDrive(d.rm);drivesPanel()}})}
+$('#empty .gd').onclick=e=>{e.stopPropagation();driveList().length?drivesPanel():addDrive()};
+$('#home .gd:not(.keep)').onclick=e=>{e.stopPropagation();drivesPanel()};
+drivesReady.then(()=>{if(!tracks.length&&Object.keys(drives).length)useDrive()});
 
 /* ── офлайн ── */
 const LIMIT=500,urlOf=t=>'https://nit.invalid/'+t.drive,saved_=new Set,keepOn=()=>localStorage.nitKeep!='0';
 const box=()=>window.caches?caches.open('nit-tracks'):Promise.reject();
 async function fetchTrack(t){if(saved_.has(urlOf(t))){const hit=await(await box()).match(urlOf(t));if(hit)return hit.blob()}
- const blob=await(await api('/'+t.drive+'?alt=media')).blob();
+ const blob=await(await api('files/'+t.drive+'?alt=media',t.acc)).blob();
  if(keepOn())box().then(async c=>{await c.put(urlOf(t),new Response(blob));saved_.add(urlOf(t));const k=await c.keys();for(const old of k.slice(0,Math.max(0,k.length-LIMIT))){await c.delete(old);saved_.delete(old.url)}label()}).catch(()=>toast('Не хватило места, чтобы сохранить трек'));
  return blob}
 function label(){const b=$('.keep');b.hidden=!tracks.some(t=>t.drive);b.textContent=keepOn()?`Офлайн включён, сохранено: ${saved_.size}`:'Офлайн выключен'}
@@ -488,7 +571,11 @@ Object.assign(acts,{devices:()=>devices(),timer,queue:showQueue,eq,offline:()=>{
 
 /* ── свайп по обложке ── */
 let x0=null;const deck=$('#big .deck');deck.style.touchAction='pan-y';
-deck.ontouchstart=e=>x0=e.touches[0].clientX;deck.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(x0!==null&&Math.abs(d)>60)d<0?acts.next():step(-1);x0=null};
+const back=()=>{const from=deck.style.translate;deck.style.translate=deck.style.rotate='';if(from&&motion())deck.animate([{translate:from},{translate:'0 0'}],{duration:300,easing:'ease-out'})};
+deck.ontouchstart=e=>x0=e.touches[0].clientX;
+deck.ontouchmove=e=>{if(x0===null||!motion())return;const d=e.touches[0].clientX-x0;deck.style.translate=d*.7+'px 0';deck.style.rotate=d/30+'deg'};
+deck.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(x0!==null&&Math.abs(d)>60){deck.style.translate=deck.style.rotate='';d<0?acts.next():step(-1)}else back();x0=null};
+deck.ontouchcancel=()=>{back();x0=null};
 
 /* ── продолжить с того же места ── */
 let resume=null;try{resume=JSON.parse(localStorage.nitLast||'null')}catch{}
@@ -501,10 +588,11 @@ const setAnim=on=>{document.documentElement.dataset.anim=on?'on':'off';try{local
 let anim;try{anim=localStorage.nitAnim}catch{}setAnim(anim!='0');
 const sw=(icon,name,note,key,on)=>`<button class="dev sw" data-s="${key}" role="switch" aria-checked="${on}"><i>${svg(icon)}</i><span><b>${name}</b><br><small>${note}</small></span><em></em></button>`;
 function settings(){panel('Настройки',
- sw('M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z','Тёмная тема','Чёрный фон','dark',document.documentElement.dataset.theme=='dark')+
+ `<div class="themes">${[['light','Светлая','#fff,#e4e4e7'],['dark','Тёмная','#34343b,#0c0c0f'],['night','Ночь','#000,#000'],['sakura','Сакура','#fff3f7,#f28cb1']].map(([k,n,c])=>`<button data-theme-pick="${k}" class="${document.documentElement.dataset.theme==k?'on':''}" aria-pressed="${document.documentElement.dataset.theme==k}"><i style="background:radial-gradient(circle at 35% 30%,${c})"></i>${n}</button>`).join('')}</div>`+
  sw('M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z','Анимации','Пружинки, ноты и кляксы','anim',document.documentElement.dataset.anim=='on')+
- sw('M11 3h2v10l4-4 1.4 1.4L12 17l-6.4-6.6L7 9l4 4zM4 19h16v2H4z','Сохранять треки','Слушать без интернета','keep',keepOn()),d=>{
-  if(d.s=='dark')setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+ sw('M11 3h2v10l4-4 1.4 1.4L12 17l-6.4-6.6L7 9l4 4zM4 19h16v2H4z','Сохранять треки','Слушать без интернета','keep',keepOn())+`<button data-s="drives">Мои Google Диски</button>`,d=>{
+  if(d.themePick)setTheme(d.themePick);
+  if(d.s=='drives')return drivesPanel();
   if(d.s=='anim')setAnim(document.documentElement.dataset.anim!='on');
   if(d.s=='keep'){localStorage.nitKeep=keepOn()?'0':'1';label()}settings()})}
 $('#theme2').onclick=settings;
