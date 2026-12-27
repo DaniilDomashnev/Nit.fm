@@ -141,11 +141,42 @@ nav button.on{color:#fff}nav button.on svg{translate:0 -20px;background:#fff;col
 #bar{left:12px;right:12px;bottom:calc(98px + env(safe-area-inset-bottom));height:70px;display:flex;gap:6px;padding:0 10px}#now{flex:1}#now .cover{width:52px}#bar .mid,#vol{display:none}#mfav,#mini{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;font-size:22px}
 #toast{bottom:200px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+*{touch-action:manipulation}
+#sheet{width:min(440px,calc(100% - 24px));max-height:88vh;padding:0 14px 18px;overflow-x:hidden;border-radius:44px}
+#sheet h3{position:relative;margin:0 -14px 28px;padding:30px 80px 14px 26px;background:var(--ink);color:var(--paper);font-size:30px}
+#sheet h3::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 3px);height:20px;background:var(--ink);-webkit-mask:var(--wave) repeat-x bottom/210px 100%;mask:var(--wave) repeat-x bottom/210px 100%;scale:1 -1}
+#sheet>button[data-x]{position:absolute;top:22px;right:18px;width:44px;height:44px;padding:0;border-radius:50%;background:var(--paper);color:var(--ink);font-size:0;text-align:center;box-shadow:0 4px 0 #8a8a92}
+#sheet>button[data-x]::before{content:"✕";font-size:18px;font-weight:700}
+#sheet>button:not([data-x]){margin:8px 0;padding:15px 20px;border-radius:28px;background:var(--fill);font-weight:700}
+#sheet>button.mi{display:flex;align-items:center;gap:14px;padding:9px 14px 9px 9px}#sheet .mi i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:20px}
+#sheet>button.dev{display:flex;border-radius:32px}#sheet>button.dev.on{background:var(--ink)}
+#sheet .sw span{flex:1;text-align:left}#sheet .sw small{font-weight:500}.sw em{flex:none;width:52px;height:30px;border-radius:15px;background:radial-gradient(circle,#fff 0 11px,transparent 12px) left center/30px 30px no-repeat #9a9aa3;transition:.3s var(--spring)}.sw[aria-checked=true] em{background-position:right center;background-color:var(--ink);box-shadow:0 0 0 2px var(--mut)}
+#sheet .q{margin:6px 0;border-radius:26px;background:var(--fill)}
+#sheet #dial:focus{outline:none}#dial:focus-visible .knob{fill:var(--mut)}.dialbox{position:relative;width:240px;margin:0 auto}#sheet #dial{display:block;width:240px;height:240px;fill:none;pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(6px 12px 12px #0003);border-radius:50%}
+#dial .track{stroke:var(--fill);stroke-width:26}#dial .arc{stroke:var(--ink);stroke-width:26;stroke-linecap:round}#dial .knob{fill:var(--card);stroke:var(--ink);stroke-width:8}#dial .ticks{stroke:var(--mut);stroke-width:8;stroke-dasharray:2 8}
+.num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.num b{font:400 60px/1 var(--s)}
+#sheet p.note.left{text-align:center}#sheet>button.go2{background:var(--ink);color:var(--paper);text-align:center;box-shadow:var(--deep)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}.chips button{padding:12px 0;border-radius:24px;background:var(--fill);font-weight:700}
+.extras{grid-auto-flow:column;grid-auto-columns:1fr;grid-template-columns:none!important}
+
+.notes{position:absolute;inset:0;pointer-events:none;z-index:2}.notes i{position:absolute;right:6%;top:55%;font-style:normal;font-size:30px;opacity:0;color:var(--ink);text-shadow:0 0 6px var(--card)}
+body.playing .notes i{animation:note 3.6s ease-out infinite}.notes i:nth-child(2){right:20%;animation-delay:.9s!important}.notes i:nth-child(3){right:-1%;animation-delay:1.8s!important}.notes i:nth-child(4){right:13%;animation-delay:2.7s!important}
+@keyframes note{15%{opacity:1}to{translate:26px -190px;rotate:35deg;opacity:0}}
+body.playing #big .cover{animation:float 4s ease-in-out infinite}@keyframes float{50%{translate:0 -9px;rotate:-1.5deg}}
+body.playing .row.on [data-like]{position:relative}body.playing .row.on .t b::after{content:"";display:inline-block;width:16px;height:13px;margin-left:8px;background:currentColor;-webkit-mask:var(--bars);mask:var(--bars);animation:bars .7s steps(2) infinite alternate;transform-origin:bottom}
+:root{--bars:linear-gradient(#000 0 0) 0 100%/3px 60% no-repeat,linear-gradient(#000 0 0) 50% 100%/3px 100% no-repeat,linear-gradient(#000 0 0) 100% 100%/3px 40% no-repeat}@keyframes bars{from{scale:1 .5}to{scale:1 1}}
+[data-act=fav].on svg{animation:beat .5s var(--spring)}@keyframes beat{40%{scale:1.5}}
+.top::after{transform-origin:top;animation:drip 7s ease-in-out infinite}@keyframes drip{50%{scale:1 1.14}}
+#sheet[open]{animation:rise .45s var(--spring)}#sheet[open]>:not(h3):not([data-x]){animation:in .4s var(--spring) backwards .08s}@keyframes rise{from{translate:0 60%;opacity:0}}
+html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after{animation:none!important;transition:none!important}
+html[data-anim=off] .notes{display:none}
+@media(max-width:760px){#sheet{width:100%;max-width:100%;margin:auto auto 0;border-radius:44px 44px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
 </style></head><body>
 
 <nav><b>Nit.fm</b><button data-tab="4"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Коллекция</button><button data-tab="0"><svg viewBox="0 0 24 24"><path d="M9 4v10.500A3.500 3.500 0 1 0 11 18V8h8V4z"/></svg>Треки</button><button data-tab="1"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-9 16-9 16 0z"/></svg>Артисты</button><button data-tab="2"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>Альбомы</button><button data-tab="5"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zM3 10h13v2H3zM3 15h8v2H3zM18 10v6.2a3 3 0 1 0 2 2.8v-7h2v-2z"/></svg>Плейлисты</button></nav>
 <aside id="side" hidden><div class="deck"><i class="vinyl"></i><i class="cover"></i></div><h2 class="title"></h2><p class="artist mut"></p><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Эквалайзер</span></button></div><div class="sheet2"><h3>Дальше</h3><div id="next"></div></div></aside>
-<main><div class="top"><div><button id="back" aria-label="Назад" hidden>‹</button><h1 id="head"></h1><button id="all" class="pri" hidden>▶︎ Играть</button><button id="theme2" aria-label="Сменить тему"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></svg></button><button id="add">Папка</button></div><input type="search" id="q" placeholder="Поиск"></div>
+<main><div class="top"><div><button id="back" aria-label="Назад" hidden>‹</button><h1 id="head"></h1><button id="all" class="pri" hidden>▶︎ Играть</button><button id="theme2" aria-label="Настройки"><svg viewBox="0 0 24 24"><path d="M3 6h9.2a3 3 0 0 1 5.6 0H21v2h-3.2a3 3 0 0 1-5.6 0H3zm0 10h3.2a3 3 0 0 1 5.6 0H21v2h-9.2a3 3 0 0 1-5.6 0H3z"/></svg></button><button id="add">Папка</button></div><input type="search" id="q" placeholder="Поиск"></div>
 <div id="empty"><div class="hero"><div class="words"><h2>Что послушаем сегодня?</h2><small>Здесь будет только твоя музыка.</small></div><svg class="art girl" viewBox="0 0 320 300" aria-hidden="true">
 <path class="soft" d="M62 72C104 14 214 6 266 68S300 214 240 256 82 282 40 214 24 126 62 72Z"/>
 <g class="leaf"><path d="M58 300C50 236 36 210 18 192c34 2 52 30 56 60 4-38 18-58 40-66-4 34-24 46-30 114zM262 300c2-70 18-96 44-108-4 28-16 42-30 52 18-6 32-2 40 8-24 4-40 18-42 48z"/></g>
@@ -191,7 +222,7 @@ nav button.on{color:#fff}nav button.on svg{translate:0 -20px;background:#fff;col
 <input type="file" id="files" webkitdirectory multiple hidden>
 <div id="bar" hidden><button id="now"><i class="cover"></i><span class="t"><b class="title"></b><small class="artist"></small></span></button><button data-act="fav" id="mfav" aria-label="В любимое"></button><button id="mini" data-act="play" aria-label="Играть или пауза"></button>
 <div class="mid" id="controls"></div><input type="range" id="vol" min="0" max="1" step="0.02" value="1" aria-label="Громкость"></div>
-<div id="big"><button id="close">Свернуть</button><div class="deck"><i class="vinyl"></i><i class="cover"></i></div><div class="panel"><div><h2 class="title"></h2><p class="artist"></p></div><div class="ctlbox"></div><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Эквалайзер</span></button></div></div></div>
+<div id="big"><button id="close">Свернуть</button><div class="deck"><i class="vinyl"></i><i class="cover"></i><span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i></span></div><div class="panel"><div><h2 class="title"></h2><p class="artist"></p></div><div class="ctlbox"></div><div class="extras"><button data-act="devices"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Устройства</span></button><button data-act="timer"><svg viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z"/></svg><span>Таймер сна</span></button><button data-act="queue"><svg viewBox="0 0 24 24"><path d="M3 5h14v2H3zm0 6h14v2H3zm0 6h9v2H3zm13-2l6 3.5-6 3.5z"/></svg><span>Очередь</span></button><button data-act="eq"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v3H7v7H5v-7H3v-3h2zm6 0h2v3h2v3h-2v12h-2V9H9V6h2zm6 0h2v11h2v3h-2v4h-2v-4h-2v-3h2z"/></svg><span>Эквалайзер</span></button></div></div></div>
 <audio id="audio"></audio><dialog id="sheet"></dialog><div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),au=$('#audio');let H=76;
@@ -312,7 +343,8 @@ var lists=Object.create(null);try{Object.assign(lists,JSON.parse(localStorage.ni
 const keep=()=>{try{localStorage.nitLists=JSON.stringify(lists)}catch{}},sheet=$('#sheet');
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 function menu(t){const inList=view.tab==5&&view.group!==null,acts=[];
- const item=(label,fn)=>{acts.push(fn);return`<button data-m="${acts.length-1}">${esc(label)}</button>`};
+ const item=(label,fn)=>{acts.push(fn);const d=label=='Играть следующим'?'M5 4l10 8-10 8zm12 0h3v16h-3z':label=='К исполнителю'?'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-9 16-9 16 0z':label=='Убрать из плейлиста'?'M5 11h14v2H5z':'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z';
+  return`<button class="mi" data-m="${acts.length-1}"><i><svg viewBox="0 0 24 24"><path d="${d}"/></svg></i>${esc(label)}</button>`};
  const add=n=>{if(!t)return;if(!lists[n].includes(t.id))lists[n].push(t.id);toast('Добавлено в «'+n+'»')};
  let h=`<h3>${esc(t?t.title:'Новый плейлист')}</h3>`;
  if(t){h+=item('Играть следующим',()=>{if(!cur){queue=[t];start(t)}else queue.splice(queue.indexOf(cur)+1,0,t);upNext();toast('Сыграет следующим')});
@@ -392,9 +424,27 @@ async function devices(ask){const can=au.setSinkId&&navigator.mediaDevices?.enum
 
 /* ── таймер сна ── */
 let sleep=0,until_=0,atEnd=false;
-function timer(){const left=atEnd?'Выключусь после этого трека':sleep?'Выключусь через '+Math.ceil((until_-Date.now())/6e4)+' мин':'';
- panel('Таймер сна',`<p class="note">${left}</p>`+[15,30,45,60].map(m=>`<button data-min="${m}">${m} минут</button>`).join('')+'<button data-min="end">До конца трека</button><button data-min="0">Выключить таймер</button>',d=>{
-  clearTimeout(sleep);sleep=0;atEnd=d.min=='end';if(+d.min){until_=Date.now()+d.min*6e4;sleep=setTimeout(()=>{sleep=0;au.pause()},d.min*6e4)}sheet.close();toast(d.min=='0'?'Таймер выключен':'Таймер включён')})}
+let dialMin=30,tick=0;
+function stopSleep(){clearTimeout(sleep);sleep=0;atEnd=false}
+function fire(){stopSleep();au.pause();toast('Таймер сна: музыка выключена')}
+au.addEventListener('timeupdate',()=>{if(sleep&&Date.now()>=until_)fire()});
+function timer(){panel('Таймер сна',`<div class="dialbox"><svg id="dial" viewBox="0 0 240 240" tabindex="0" role="slider" aria-label="Минуты" aria-valuemin="5" aria-valuemax="120">
+ <circle class="track" cx="120" cy="120" r="96"/><circle class="ticks" cx="120" cy="120" r="74" pathLength="240"/><circle class="arc" cx="120" cy="120" r="96" pathLength="120" transform="rotate(-90 120 120)"/><circle class="knob" r="17"/></svg>
+ <div class="num"><b></b><small>минут</small></div></div><p class="note left"></p><button class="go2" data-start="1">Включить</button>
+ <div class="chips"><button data-set="15">15</button><button data-set="30">30</button><button data-set="60">60</button><button data-set="90">90</button></div>
+ <button data-end="1">Выключить после этого трека</button><button data-off="1">Отменить таймер</button>`,d=>{
+  if(d.set)return draw(+d.set);stopSleep();
+  if(d.start){until_=Date.now()+dialMin*6e4;sleep=setTimeout(fire,dialMin*6e4);toast('Выключусь через '+dialMin+' мин')}
+  else if(d.end){atEnd=true;toast('Выключусь после этого трека')}else toast('Таймер отменён');sheet.close()});
+ const dial=$('#dial'),draw=m=>{dialMin=Math.max(5,Math.min(120,m));const a=dialMin/120*2*Math.PI;dial.querySelector('.arc').style.strokeDasharray=dialMin+' 120';
+  const k=dial.querySelector('.knob');k.setAttribute('cx',120+96*Math.sin(a));k.setAttribute('cy',120-96*Math.cos(a));dial.setAttribute('aria-valuenow',dialMin);$('.num b').textContent=dialMin};
+ const turn=e=>{const r=dial.getBoundingClientRect();let a=Math.atan2(e.clientX-r.left-r.width/2,r.top+r.height/2-e.clientY);if(a<0)a+=2*Math.PI;let m=Math.round(a/(2*Math.PI)*24)*5;
+  if(Math.abs(m-dialMin)>60)m=dialMin>60?120:5;draw(m)};
+ dial.onpointerdown=e=>{dial.setPointerCapture(e.pointerId);turn(e)};dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))turn(e)};
+ dial.onkeydown=e=>{const d={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();e.stopPropagation();draw(dialMin+d)}};
+ const left=()=>{const p=$('#sheet .left');if(!p||!sheet.open)return clearInterval(tick);const n=Math.max(0,until_-Date.now());
+  p.textContent=atEnd?'Включён: до конца трека':sleep?`Включён: осталось ${Math.floor(n/6e4)}:${String(Math.floor(n/1e3)%60).padStart(2,'0')}`:'Крути кольцо, чтобы выбрать время'};
+ draw(dialMin);left();clearInterval(tick);tick=setInterval(left,1000)}
 const ended=au.onended;au.onended=()=>{if(atEnd){atEnd=false;stat(cur).p++;saveStats();return}ended()};
 
 /* ── очередь ── */
@@ -405,7 +455,10 @@ function showQueue(){const i=queue.indexOf(cur),rest=queue.slice(i+1,i+31);
 /* ── эквалайзер ── */
 let ac,bands,preset='Выключен';
 const PRESETS={'Выключен':[0,0,0],'Больше баса':[8,0,0],'Голос':[-3,5,1],'Ярче':[0,0,6],'Мягко':[2,-1,-5]};
-function eq(){panel('Эквалайзер',Object.keys(PRESETS).map(n=>dev('M5 3h2v18H5zm6 4h2v14h-2zm6-2h2v16h-2z',n,n==preset?'Выбрано':'',`data-eq="${n}"`,n==preset)).join('')+'<p class="note">С эквалайзером на iPhone музыка может замолкать при выключенном экране.</p>',d=>{
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+if(IOS)$$('[data-act=eq]').forEach(b=>b.remove());
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+function eq(){if(IOS)return;panel('Эквалайзер',Object.keys(PRESETS).map(n=>dev('M5 3h2v18H5zm6 4h2v14h-2zm6-2h2v16h-2z',n,n==preset?'Выбрано':'',`data-eq="${n}"`,n==preset)).join(''),d=>{
   preset=d.eq;if(!ac&&preset!='Выключен'){ac=new AudioContext;bands=[['lowshelf',120],['peaking',1500],['highshelf',6000]].map(([type,f])=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;return n});
    ac.createMediaElementSource(au).connect(bands[0]).connect(bands[1]).connect(bands[2]).connect(ac.destination)}
   if(ac){ac.resume();bands.forEach((b,i)=>b.gain.value=PRESETS[preset][i])}eq()})}
@@ -423,4 +476,17 @@ let resume=null;try{resume=JSON.parse(localStorage.nitLast||'null')}catch{}
 let lastSave=0;au.addEventListener('timeupdate',()=>{if(cur&&au.currentTime&&Date.now()-lastSave>4000){lastSave=Date.now();localStorage.nitLast=JSON.stringify({id:cur.id,at:au.currentTime})}});
 au.addEventListener('loadedmetadata',()=>{if(resume&&cur?.id==resume.id){au.currentTime=resume.at}resume=null});
 const afterRefresh=refresh;refresh=function(){afterRefresh();label();if(resume&&!cur){const t=tracks.find(t=>t.id==resume.id);if(t){cur=t;queue=tracks.slice();$('#bar').hidden=false;$('#side').hidden=false;show();upNext();paint()}}};
+
+/* ── настройки и анимации ── */
+const setAnim=on=>{document.documentElement.dataset.anim=on?'on':'off';try{localStorage.nitAnim=on?'1':'0'}catch{}};
+let anim;try{anim=localStorage.nitAnim}catch{}setAnim(anim!='0');
+const sw=(icon,name,note,key,on)=>`<button class="dev sw" data-s="${key}" role="switch" aria-checked="${on}"><i>${svg(icon)}</i><span><b>${name}</b><br><small>${note}</small></span><em></em></button>`;
+function settings(){panel('Настройки',
+ sw('M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z','Тёмная тема','Чёрный фон','dark',document.documentElement.dataset.theme=='dark')+
+ sw('M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z','Анимации','Пружинки, ноты и кляксы','anim',document.documentElement.dataset.anim=='on')+
+ sw('M11 3h2v10l4-4 1.4 1.4L12 17l-6.4-6.6L7 9l4 4zM4 19h16v2H4z','Сохранять треки','Слушать без интернета','keep',keepOn()),d=>{
+  if(d.s=='dark')setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+  if(d.s=='anim')setAnim(document.documentElement.dataset.anim!='on');
+  if(d.s=='keep'){localStorage.nitKeep=keepOn()?'0':'1';label()}settings()})}
+$('#theme2').onclick=settings;
 </script></body></html>
