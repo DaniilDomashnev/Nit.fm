@@ -339,10 +339,15 @@ async function useDrive(files){const my=++run;await dbReady;const c=await cacheG
  tracks=files.map(f=>{const name=f.name.replace(/\.[^.]+$/,''),m=name.match(/^(.+?) [-–—] (.+)$/),id='gd:'+f.id,key=id+f.size;
   return{file:{name:f.name},drive:f.id,id,key,title:m?m[2]:name,artist:m?m[1]:'Неизвестный исполнитель',album:'Без альбома',...c[key]}}).map(clean).sort((a,b)=>a.title.localeCompare(b.title));refresh()}
 async function connect(){if(!localStorage.nitGid){const id=(prompt('Вставь Client ID из Google Cloud (заканчивается на .apps.googleusercontent.com)')||'').trim();if(!id)return;localStorage.nitGid=id}
- try{await getToken();toast('Читаю Google Диск…');let files=[],page='';
-  do{const q=new URLSearchParams({q:"(mimeType contains 'audio/' or mimeType='application/ogg') and trashed=false",pageSize:1000,fields:'nextPageToken,files(id,name,size)'});if(page)q.set('pageToken',page);
-   const r=await(await api('?'+q)).json();files.push(...r.files);page=r.nextPageToken}while(page);
-  if(!files.length)return toast('На Диске не нашлось музыки');
+ try{await getToken();toast('Читаю Google Диск…');
+  const all=async(q,fields)=>{const out=[];let page='';do{const u=new URLSearchParams({q,pageSize:1000,fields:`nextPageToken,files(${fields})`});if(page)u.set('pageToken',page);
+   const r=await(await api('?'+u)).json();out.push(...r.files);page=r.nextPageToken}while(page);return out};
+  /* только папка NitFM и всё, что внутри неё */
+  const dirs=await all("mimeType='application/vnd.google-apps.folder' and trashed=false",'id,name,parents'),inside=new Set(dirs.filter(d=>d.name.trim().toLowerCase()=='nitfm').map(d=>d.id));
+  if(!inside.size)return toast('На Диске нет папки NitFM');
+  for(const id of inside)for(const d of dirs)if(d.parents?.includes(id))inside.add(d.id);
+  const files=(await all("(mimeType contains 'audio/' or mimeType='application/ogg') and trashed=false",'id,name,size,parents')).filter(f=>f.parents?.some(x=>inside.has(x)));
+  if(!files.length)return toast('В папке NitFM нет музыки');
   await store('readwrite',s=>s.put(files,'drive'));await useDrive(files);toast('Треков на Диске: '+files.length)}
  catch(e){if(!token&&confirm(e.message+'. Ввести Client ID заново?'))delete localStorage.nitGid;else toast(e.message)}}
 $$('.gd').forEach(b=>b.onclick=e=>{e.stopPropagation();connect()});
