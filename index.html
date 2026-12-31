@@ -430,10 +430,10 @@ const ready=new Map;
 function meta(t,file){tags(file,true).catch(()=>({})).then(x=>{if(t.drive)remember(t,x);if(cur!==t)return;show();URL.revokeObjectURL(coverUrl);coverUrl=edits[t.id]?.cover||(x.cover?URL.createObjectURL(x.cover):'');embedded={id:t.id,text:x.lyrics||''};$$('.cover').forEach(c=>c.style.backgroundImage=coverUrl?`url("${coverUrl}")`:'');
   if(navigator.mediaSession)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album,artwork:coverUrl?[{src:coverUrl}]:[]})})}
 function sound(t,file){curBlob=file;document.body.classList.remove('loading');au.src=URL.createObjectURL(file);au.play().catch(()=>{});meta(t,file)}
-function start(t){if(!handing)endFade();settle();play={t,heard:0,at:null,dur:0};manual.delete(t.id);const changed=cur&&cur!==t,way=dir;dir=1;cur=t;recent=[t.id,...recent.filter(i=>i!=t.id)].slice(0,400);saveStats();au.pause();URL.revokeObjectURL(au.src);au.removeAttribute('src');document.body.classList.toggle('loading',!!t.drive);$('#bar').hidden=false;$('#side').hidden=false;show();view.tab==4?refresh():paint();upNext();if(changed)flip(way);
- if(!t.drive)return sound(t,t.file);
+function start(t){if(!handing)endFade();settle();play={t,heard:0,at:null,dur:0};manual.delete(t.id);const changed=cur&&cur!==t,way=dir;dir=1;cur=t;recent=[t.id,...recent.filter(i=>i!=t.id)].slice(0,400);saveStats();const now=t.drive?ready.get(t.id):t.file,old=au.getAttribute('src');if(!now){au.pause();au.removeAttribute('src');if(old)URL.revokeObjectURL(old)}document.body.classList.toggle('loading',!!t.drive);$('#bar').hidden=false;$('#side').hidden=false;show();view.tab==4?refresh():paint();upNext();if(changed)flip(way);
+ /* если файл уже есть, меняем src без паузы: иначе телефон с выключенным экраном забирает звук */
+ if(now){sound(t,now);if(old)URL.revokeObjectURL(old);if(t.drive)prefetch();return}
  const done=blob=>{if(cur!==t||au.getAttribute('src'))return;sound(t,blob);prefetch()};
- if(ready.has(t.id))return done(ready.get(t.id));
  download(t).then(done).catch(e=>{if(cur===t){document.body.classList.remove('loading');toast(e.message)}})}
 function show(){$$('.why').forEach(e=>e.textContent=wave&&why.get(cur.id)?'✦ '+why.get(cur.id):'');$$('.title').forEach(e=>e.textContent=cur.title);$$('.artist').forEach(e=>e.textContent=cur.artist);$$('[data-act=fav]').forEach(e=>e.classList.toggle('on',fav.has(cur.id)))}
 function like(t){fav.has(t.id)?fav.delete(t.id):fav.add(t.id);like.save();if(fav.has(t.id)&&stats[t.id])stats[t.id].no=0;if(cfg.likes&&t.drive&&fav.has(t.id)&&netOk()&&valid(t.acc))fetchTrack(t,true).then(paint).catch(e=>toast(e.message));if(cur)show();view.tab>=3?refresh():paint()}
@@ -756,12 +756,14 @@ au.addEventListener('loadedmetadata',()=>{const b=$('#lyr');if(b&&sheet.open&&b.
 const tail=new Audio;let fading=0,handing=false;
 const userVol=()=>+$('#vol').value;
 function endFade(){if(!fading)return;clearInterval(fading);fading=0;tail.pause();URL.revokeObjectURL(tail.src);tail.removeAttribute('src');au.volume=userVol()}
-function crossfade(){const sec=cfg.fade;if(!sec||IOS||fading||au.loop||atEnd||au.paused||!curBlob||queue.length<2||!(au.duration>sec*3)||au.duration-au.currentTime>sec)return;
+function crossfade(){const sec=cfg.fade;if(!sec||IOS||document.hidden||fading||au.loop||atEnd||au.paused||!curBlob||queue.length<2||!(au.duration>sec*3)||au.duration-au.currentTime>sec)return;
  const n=queue[queue.indexOf(cur)+1]||queue[0];if(!n||(n.drive&&(shuffle||!ready.has(n.id))))return;
  const from=au.currentTime,begin=performance.now();tail.src=URL.createObjectURL(curBlob);tail.onloadedmetadata=()=>{tail.currentTime=from+(performance.now()-begin)/1000};tail.volume=userVol();tail.play().catch(()=>{});
  settle(true);au.volume=0;fading=setInterval(()=>{const k=Math.min(1,(performance.now()-begin)/1000/sec);au.volume=userVol()*k;tail.volume=userVol()*(1-k);if(k>=1)endFade()},100);
  handing=true;step(1);handing=false}
 au.addEventListener('timeupdate',crossfade);
+/* в фоне таймеры замедляются, и громкость могла застрять на нуле */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)endFade()});
 au.addEventListener('pause',()=>{if(fading&&!handing&&au.getAttribute('src')&&au.currentTime>0&&!au.ended)endFade()});
 
 /* ══ журнал прослушивания ══ */
